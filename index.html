@@ -21,7 +21,7 @@
         rel="stylesheet">
     <link rel="preload" as="image" href="images/ai/hero.webp"
         imagesrcset="images/ai/hero-sm.webp 1200w, images/ai/hero.webp 2400w" imagesizes="100vw">
-    <link rel="stylesheet" href="style.css?v=28">
+    <link rel="stylesheet" href="style.css?v=29">
     <link rel="stylesheet" href="gridtech/embed.css?v=5">
     <script>document.documentElement.classList.add('js');</script>
 </head>
@@ -552,11 +552,11 @@
                             <span class="skill__num">01</span>
                             <h3>Modeling &amp; Analysis</h3>
                             <ul>
-                                <li>Optimization &amp; Linear Programming</li>
-                                <li>Battery Modeling (ECM &amp; Thermal)</li>
-                                <li>Dispatch Modeling</li>
+                                <li>Battery Modeling (ECM &amp; Electro-Thermal)</li>
+                                <li>State Estimation (EKF &amp; Luenberger)</li>
+                                <li>Closed-Loop Controls (CC-CV &amp; PI)</li>
+                                <li>Optimization &amp; Dispatch Modeling</li>
                                 <li>Techno-Economic Analysis (TEA)</li>
-                                <li>Grid Decarbonization</li>
                                 <li>Machine Learning Forecasting</li>
                             </ul>
                         </article>
@@ -572,11 +572,11 @@
                             <span class="skill__num">02</span>
                             <h3>Software &amp; Tools</h3>
                             <ul>
-                                <li>Python (PyTorch, Scikit-Learn)</li>
-                                <li>MATLAB R2024b</li>
-                                <li>Simulink, Simscape Battery &amp; Stateflow</li>
-                                <li>Advanced Excel</li>
-                                <li>Pandas, NumPy</li>
+                                <li>MATLAB R2024b &amp; Simulink</li>
+                                <li>Simscape Battery, Electrical &amp; Stateflow</li>
+                                <li>Embedded Coder &amp; TI C2000 (PIL)</li>
+                                <li>Python (NumPy, Pandas, PyTorch, Scikit-Learn)</li>
+                                <li>CAN DBC &amp; Advanced Excel</li>
                             </ul>
                         </article>
                     </div>
@@ -594,12 +594,12 @@
                             <span class="skill__num">03</span>
                             <h3>Domain Knowledge</h3>
                             <ul>
-                                <li>Energy Systems Economics</li>
-                                <li>Battery Energy Storage (BESS)</li>
                                 <li>Battery Management Systems (BMS)</li>
+                                <li>Power Electronics &amp; Embedded Controls</li>
+                                <li>Battery Energy Storage (BESS)</li>
+                                <li>Energy Economics &amp; Grid Decarbonization</li>
                                 <li>Carbon Capture (CCUS)</li>
-                                <li>Enhanced Geothermal (EGS)</li>
-                                <li>NYCA Grid &amp; Local Law 97</li>
+                                <li>Geothermal &amp; NYCA Grid (LL97)</li>
                             </ul>
                         </article>
                     </div>
@@ -616,14 +616,107 @@
                         <span class="eyebrow" data-reveal>03 — Selected Work</span>
                         <h2 class="sec-title split">Technical Projects</h2>
                     </div>
-                    <p class="sec-desc" data-reveal style="--d:.15s">Data-center energy optimization with an interactive
-                        decision studio, then storage dispatch, battery charging control, grid forecasting, carbon
-                        management and geothermal HVAC.</p>
+                    <p class="sec-desc" data-reveal style="--d:.15s">Integrated 5S4P BMS design, data-center energy
+                        optimization with an interactive decision studio, battery charging control, storage dispatch,
+                        grid forecasting, carbon management and geothermal HVAC.</p>
                 </div>
 
                 <div class="projects__stack">
-                    <!-- Project 01: GridTech hackathon, with the interactive studio -->
-                    <article class="project project--demo" id="gridtech" style="--i:0">
+                    <!-- Project 01 -->
+                    <article class="project" id="bms-5s4p" style="--i:0">
+                        <div class="project__inner">
+                            <div class="project__media">
+                                <div class="carousel" data-carousel
+                                    data-title="Integrated 5S4P Lithium-Ion BMS: Estimation, Balancing &amp; Protection">
+                                    <figure class="carousel__slide" data-fit="contain"><img
+                                            src="images/projects/bms/bms_5s4p_architecture.png"
+                                            alt="Integrated_BMS.slx top-level 8-subsystem 5S4P Lithium-Ion BMS Simulink architecture"
+                                            loading="lazy"></figure>
+                                    <figure class="carousel__slide" data-fit="contain"><img
+                                            src="images/projects/bms/bms_5s4p_r0_r1_curves.png"
+                                            alt="10-step 10% SOC drop cell characterization: extracted R0(SOC), R1(SOC), and C1(SOC) curves vs Panasonic UR18650ZTA ECM truth (0.04% R0, 0.66% R1, 0.09% tau1 MAE)"
+                                            loading="lazy"></figure>
+                                    <figure class="carousel__slide" data-fit="contain"><img
+                                            src="images/projects/bms/bms_5s4p_char_circuit.png"
+                                            alt="10% SOC drop cell characterization Simulink circuit: Controlled Current Source, Battery_Equivalent_Circuit_1RC, and R0_R1_C1_Estimator"
+                                            loading="lazy"></figure>
+                                    <figure class="carousel__slide" data-fit="contain"><img
+                                            src="images/projects/bms/bms_5s4p_gl1_benchmark.png"
+                                            alt="GL1 pulse benchmark (-6.0 A, +4.4 A, -0.9 A): 1-RC vs 2-RC voltage response and extracted R0, R1, DCIR accuracy"
+                                            loading="lazy"></figure>
+                                    <figure class="carousel__slide" data-fit="contain"><img
+                                            src="images/projects/bms/bms_5s4p_soc_comparison.png"
+                                            alt="Python-audited 3-way SOC estimation benchmark: Coulomb Counting (10.45 pp RMSE) vs Luenberger Observer (1.02 pp RMSE) vs Extended Kalman Filter (0.43 pp RMSE)"
+                                            loading="lazy"></figure>
+                                    <figure class="carousel__slide" data-fit="contain"><img
+                                            src="images/projects/bms/bms_5s4p_soc_estimator.png"
+                                            alt="SOC_Estimator.slx Simulink model comparing Coulomb Counting, Piecewise-Linear Luenberger Observer, and 1-RC EKF with observability monitoring"
+                                            loading="lazy"></figure>
+                                    <figure class="carousel__slide" data-fit="contain"><img
+                                            src="images/projects/bms/bms_5s4p_cccv.png"
+                                            alt="Cascaded CC-CV charging response from 20% SOC: 1.40 A CC (0.0000 A error) transitioning to 4.2013 V CV ceiling"
+                                            loading="lazy"></figure>
+                                    <figure class="carousel__slide" data-fit="contain"><img
+                                            src="images/projects/bms/bms_5s4p_thermal.png"
+                                            alt="Coupled electro-thermal 1.5C discharge sweeps across 0, 25, and 45 deg C showing 2.20 W peak cold heat generation"
+                                            loading="lazy"></figure>
+                                    <figure class="carousel__slide" data-fit="contain"><img
+                                            src="images/projects/bms/bms_5s4p_balancing.png"
+                                            alt="15 Ohm passive cell balancing on 5S string: cuts final voltage spread from 60.1 mV to 15.0 mV (75.0% reduction)"
+                                            loading="lazy"></figure>
+                                    <figure class="carousel__slide" data-fit="contain"><img
+                                            src="images/projects/bms/bms_5s4p_faults.png"
+                                            alt="Deterministic Fault Manager sequential fault injection test verifying debounced OV, UV, OC, OT, and Sensor fault trips"
+                                            loading="lazy"></figure>
+                                    <figure class="carousel__slide" data-fit="contain"><img
+                                            src="images/projects/bms/bms_5s4p_temp_matrix.png"
+                                            alt="T1-T6 cross-temperature validation matrix across 0, 25, and 45 deg C showing observer tracking and 45 C OT charge inhibit (FaultMask = 8)"
+                                            loading="lazy"></figure>
+                                </div>
+                            </div>
+                            <div class="project__body">
+                                <div class="project__top"><span class="label">Battery Management Systems</span><span
+                                        class="project__num">01 / 07</span></div>
+                                <h3>Integrated 5S4P Lithium-Ion BMS: Estimation, Balancing &amp; Protection</h3>
+                                <p>Architected an eight-subsystem 5S4P Lithium-Ion BMS (18.5 V nominal, 11.2 Ah,
+                                    207.2 Wh, 325 W continuous) in MATLAB/Simulink R2024b from 10% SOC pulse
+                                    characterization data across 0–45 °C. Benchmarked three parallel SOC estimators under
+                                    &minus;10 pp initial offset and +50 mA/cell sensor bias: Coulomb Counting (10.45 pp
+                                    RMSE), a pole-placed Luenberger Observer (1.02 pp RMSE, 0.07 pp final error), and a
+                                    1-RC Extended Kalman Filter (0.43 pp RMSE). Integrated cascaded CC-CV charging
+                                    (0.0000 A mean CC error), coupled electro-thermal feedback (45.6 J/K), 15 &Omega;
+                                    passive balancing (cutting 5S spread from 60.1 mV to 15.0 mV), 5-fault protection,
+                                    CAN DBC framing (<code>0x100</code>–<code>0x102</code>), and a Python-audited T1–T6
+                                    matrix.</p>
+                                <div class="metrics">
+                                    <div class="metric"><b><span data-count="0.43"
+                                                data-decimals="2">0.43</span> pp</b><span>EKF SOC RMSE (vs. 10.45 pp
+                                            CC)</span></div>
+                                    <div class="metric"><b><span data-count="75">75</span>%</b><span>5S voltage spread
+                                            cut (60.1 &rarr; 15.0 mV)</span></div>
+                                    <div class="metric"><b><span data-count="207.2"
+                                                data-decimals="1">207.2</span> Wh</b><span>5S4P pack &middot; 325 W
+                                            &middot; 0–45 °C</span></div>
+                                </div>
+                                <div class="chips"><span class="chip">Simulink</span><span class="chip">1-RC
+                                        ECM</span><span class="chip">EKF &amp; Luenberger</span><span
+                                        class="chip">CC-CV Charging</span><span class="chip">Passive
+                                        Balancing</span><span class="chip">CAN DBC</span><span class="chip">Python
+                                        Audit</span></div>
+                                <div class="project__actions">
+                                    <button class="btn btn--light magnetic" type="button"
+                                        data-pdf="docs/Integrated_Lithium_Ion_BMS_Report.pdf"
+                                        data-title="Integrated 5S4P Lithium-Ion BMS Report"><svg>
+                                            <use href="#i-eye" />
+                                        </svg>View Technical Report</button>
+                                    <a href="#battery" class="link-plain">Explore BMS Virtual Lab</a>
+                                </div>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Project 02: GridTech hackathon, with the interactive studio -->
+                    <article class="project project--demo" id="gridtech" style="--i:1">
                         <div class="project__inner">
                             <div class="project__media">
                                 <div class="demo-preview" data-demo-preview>
@@ -643,7 +736,7 @@
                             </div>
                             <div class="project__body">
                                 <div class="project__top"><span class="label">Energy Optimization</span><span
-                                        class="project__num">01 / 06</span></div>
+                                        class="project__num">02 / 07</span></div>
                                 <h3>GridTech Hackathon: Powering a Data Center Before the Grid Arrives</h3>
                                 <p>A 75 MW AI campus is ready at month 14, but the utility only reaches full capacity at
                                     month 30. We engineered an 87,600-hour multi-asset energy portfolio and
@@ -673,60 +766,6 @@
                                         style="margin-left: 8px; opacity: 0.8;"
                                         title="View previous 3D visual simulation">3D Demo (Alt)</a>
                                 </div>
-                            </div>
-                        </div>
-                    </article>
-
-                    <!-- Project 02 -->
-                    <article class="project" id="peak-shaving" style="--i:1">
-                        <div class="project__inner">
-                            <div class="project__media">
-                                <div class="carousel" data-carousel data-title="Peak Shaving Analysis">
-                                    <figure class="carousel__slide" data-fit="contain"><img
-                                            src="images/peak_shaving_page_0.webp"
-                                            alt="Peak Shaving Optimization at Columbia University — title slide"
-                                            loading="lazy"></figure>
-                                    <figure class="carousel__slide" data-fit="contain"><img
-                                            src="images/peak_shaving_page_1.webp" alt="Project overview and objectives"
-                                            loading="lazy"></figure>
-                                    <figure class="carousel__slide" data-fit="contain"><img
-                                            src="images/peak_shaving_page_2.webp" alt="The challenge: peak demand"
-                                            loading="lazy"></figure>
-                                    <figure class="carousel__slide" data-fit="contain"><img
-                                            src="images/peak_shaving_page_3.webp"
-                                            alt="Stage 1 deterministic optimization results" loading="lazy"></figure>
-                                    <figure class="carousel__slide" data-fit="contain"><img
-                                            src="images/peak_shaving_page_4.webp"
-                                            alt="Cost curves and cost of efficiency loss" loading="lazy"></figure>
-                                    <figure class="carousel__slide" data-fit="contain"><img
-                                            src="images/nyca_demand_forecast.webp"
-                                            alt="Global actual vs predicted peak demand, 2019" loading="lazy"></figure>
-                                </div>
-                            </div>
-                            <div class="project__body">
-                                <div class="project__top"><span class="label">Energy Storage</span><span
-                                        class="project__num">02 / 06</span></div>
-                                <h3>Peak Shaving Analysis</h3>
-                                <p>Conducted an economic analysis of efficiency loss in energy storage systems. Compared
-                                    the round-trip efficiency costs of Lithium-Ion Batteries versus Thermal Energy
-                                    Storage, calculating an optimal discharge system size of 710 kW to minimize
-                                    grid-excess charging costs.</p>
-                                <div class="metrics">
-                                    <div class="metric"><b><span data-count="710">710</span> kW</b><span>Optimal
-                                            discharge size</span></div>
-                                    <div class="metric"><b>~$<span data-count="110">110</span>K</b><span>Annual savings
-                                            vs. $5.21M baseline</span></div>
-                                    <div class="metric"><b><span data-count="0.3"
-                                                data-decimals="1">0.3</span>%</b><span>July peak forecast error</span>
-                                    </div>
-                                </div>
-                                <div class="chips"><span class="chip">Economic Analysis</span><span class="chip">Peak
-                                        Shaving</span><span class="chip">Battery Storage</span><span class="chip">ML
-                                        Forecasting</span></div>
-                                <button class="btn btn--light magnetic" type="button" data-pdf="docs/Peak_Shaving.pdf"
-                                    data-title="Peak Shaving Analysis"><svg>
-                                        <use href="#i-eye" />
-                                    </svg>View Presentation</button>
                             </div>
                         </div>
                     </article>
@@ -801,7 +840,7 @@
                             </div>
                             <div class="project__body">
                                 <div class="project__top"><span class="label">Battery Controls &amp; Embedded
-                                        DSP</span><span class="project__num">03 / 06</span></div>
+                                        DSP</span><span class="project__num">03 / 07</span></div>
                                 <h3>Closed-Loop Li-ion Charger &amp; TI C2000 Processor-in-the-Loop (PIL)</h3>
                                 <p>Engineered high-efficiency battery charging power stages in Simulink, Simscape
                                     Electrical, and Simscape Battery for a Panasonic UR18650ZTA cell across
@@ -828,7 +867,12 @@
                                         class="chip">Power Electronics</span><span class="chip">Feedforward
                                         PI(z)</span><span class="chip">Buck Converter</span></div>
                                 <div class="project__actions">
-                                    <a class="btn btn--light magnetic" href="docs/Battery_Charger_Simulink_Models.zip"
+                                    <button class="btn btn--light magnetic" type="button"
+                                        data-pdf="docs/TI_C2000_Battery_Controller_PIL_Report.pdf"
+                                        data-title="Closed-Loop Li-ion Charger &amp; TI C2000 PIL Report"><svg>
+                                            <use href="#i-eye" />
+                                        </svg>View Technical Report</button>
+                                    <a class="btn btn--ghost magnetic" href="docs/Battery_Charger_Simulink_Models.zip"
                                         download><svg>
                                             <use href="#i-download" />
                                         </svg>Simulink &amp; PIL Models (.zip)</a>
@@ -839,7 +883,61 @@
                     </article>
 
                     <!-- Project 04 -->
-                    <article class="project" id="nyca" style="--i:3">
+                    <article class="project" id="peak-shaving" style="--i:3">
+                        <div class="project__inner">
+                            <div class="project__media">
+                                <div class="carousel" data-carousel data-title="Peak Shaving Analysis">
+                                    <figure class="carousel__slide" data-fit="contain"><img
+                                            src="images/peak_shaving_page_0.webp"
+                                            alt="Peak Shaving Optimization at Columbia University — title slide"
+                                            loading="lazy"></figure>
+                                    <figure class="carousel__slide" data-fit="contain"><img
+                                            src="images/peak_shaving_page_1.webp" alt="Project overview and objectives"
+                                            loading="lazy"></figure>
+                                    <figure class="carousel__slide" data-fit="contain"><img
+                                            src="images/peak_shaving_page_2.webp" alt="The challenge: peak demand"
+                                            loading="lazy"></figure>
+                                    <figure class="carousel__slide" data-fit="contain"><img
+                                            src="images/peak_shaving_page_3.webp"
+                                            alt="Stage 1 deterministic optimization results" loading="lazy"></figure>
+                                    <figure class="carousel__slide" data-fit="contain"><img
+                                            src="images/peak_shaving_page_4.webp"
+                                            alt="Cost curves and cost of efficiency loss" loading="lazy"></figure>
+                                    <figure class="carousel__slide" data-fit="contain"><img
+                                            src="images/nyca_demand_forecast.webp"
+                                            alt="Global actual vs predicted peak demand, 2019" loading="lazy"></figure>
+                                </div>
+                            </div>
+                            <div class="project__body">
+                                <div class="project__top"><span class="label">Energy Storage</span><span
+                                        class="project__num">04 / 07</span></div>
+                                <h3>Peak Shaving Analysis</h3>
+                                <p>Conducted an economic analysis of efficiency loss in energy storage systems. Compared
+                                    the round-trip efficiency costs of Lithium-Ion Batteries versus Thermal Energy
+                                    Storage, calculating an optimal discharge system size of 710 kW to minimize
+                                    grid-excess charging costs.</p>
+                                <div class="metrics">
+                                    <div class="metric"><b><span data-count="710">710</span> kW</b><span>Optimal
+                                            discharge size</span></div>
+                                    <div class="metric"><b>~$<span data-count="110">110</span>K</b><span>Annual savings
+                                            vs. $5.21M baseline</span></div>
+                                    <div class="metric"><b><span data-count="0.3"
+                                                data-decimals="1">0.3</span>%</b><span>July peak forecast error</span>
+                                    </div>
+                                </div>
+                                <div class="chips"><span class="chip">Economic Analysis</span><span class="chip">Peak
+                                        Shaving</span><span class="chip">Battery Storage</span><span class="chip">ML
+                                        Forecasting</span></div>
+                                <button class="btn btn--light magnetic" type="button" data-pdf="docs/Peak_Shaving.pdf"
+                                    data-title="Peak Shaving Analysis"><svg>
+                                        <use href="#i-eye" />
+                                    </svg>View Presentation</button>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Project 05 -->
+                    <article class="project" id="nyca" style="--i:4">
                         <div class="project__inner">
                             <div class="project__media">
                                 <div class="carousel" data-carousel data-title="NYCA Renewable Generation Forecast">
@@ -850,7 +948,7 @@
                             </div>
                             <div class="project__body">
                                 <div class="project__top"><span class="label">Machine Learning</span><span
-                                        class="project__num">04 / 06</span></div>
+                                        class="project__num">05 / 07</span></div>
                                 <h3>NYCA Renewable Generation Forecast</h3>
                                 <p>Performed a gap analysis for the New York Control Area (NYCA). Utilized Machine
                                     Learning tailored for Environmental Engineering to forecast renewable energy
@@ -876,8 +974,8 @@
                         </div>
                     </article>
 
-                    <!-- Project 05 -->
-                    <article class="project" id="carbon" style="--i:4">
+                    <!-- Project 06 -->
+                    <article class="project" id="carbon" style="--i:5">
                         <div class="project__inner">
                             <div class="project__media">
                                 <div class="carousel" data-carousel data-title="Waste-to-Energy Carbon Management Plan">
@@ -888,7 +986,7 @@
                             </div>
                             <div class="project__body">
                                 <div class="project__top"><span class="label">Carbon Capture</span><span
-                                        class="project__num">05 / 06</span></div>
+                                        class="project__num">06 / 07</span></div>
                                 <h3>Waste-to-Energy Carbon Management Plan</h3>
                                 <p>Developed a 1-Megaton (1Mt) Carbon Management Plan specifically targeting
                                     Waste-to-Energy (WtE) plants across the United States. Analyzed point-source capture
@@ -913,8 +1011,8 @@
                         </div>
                     </article>
 
-                    <!-- Project 06 -->
-                    <article class="project" id="eahe" style="--i:5">
+                    <!-- Project 07 -->
+                    <article class="project" id="eahe" style="--i:6">
                         <div class="project__inner">
                             <div class="project__media">
                                 <div class="carousel" data-carousel data-title="Earth Air Heat Exchanger (EAHE)">
@@ -945,7 +1043,7 @@
                             </div>
                             <div class="project__body">
                                 <div class="project__top"><span class="label">Geothermal HVAC</span><span
-                                        class="project__num">06 / 06</span></div>
+                                        class="project__num">07 / 07</span></div>
                                 <h3>Earth Air Heat Exchanger (EAHE)</h3>
                                 <p>Addressed the exponential rise in space cooling demands in India. Designed an Earth
                                     Air Heat Exchanger system to integrate geothermal principles into building HVAC,
@@ -1226,6 +1324,14 @@
                                     </li>
                                     <li><b>&lt; 5 ms</b><span>Deadbeat feedforward transient settling time</span></li>
                                 </ul>
+                                <div class="project__actions" style="margin-top:8px;">
+                                    <button class="btn btn--light magnetic" type="button"
+                                        data-pdf="docs/TI_C2000_Battery_Controller_PIL_Report.pdf"
+                                        data-title="Closed-Loop Li-ion Charger &amp; TI C2000 PIL Report"><svg>
+                                            <use href="#i-eye" />
+                                        </svg>View PIL Report</button>
+                                    <a href="#bms-studio" class="link-plain">Run in Virtual Lab</a>
+                                </div>
                             </div>
                         </div>
 
@@ -1352,6 +1458,14 @@
                                     </li>
                                     <li><b>1 RC pair</b><span>Pack model fidelity used by the estimator</span></li>
                                 </ul>
+                                <div class="project__actions" style="margin-top:8px;">
+                                    <button class="btn btn--light magnetic" type="button"
+                                        data-pdf="docs/Integrated_Lithium_Ion_BMS_Report.pdf"
+                                        data-title="Integrated 5S4P Lithium-Ion BMS Report"><svg>
+                                            <use href="#i-eye" />
+                                        </svg>View 5S4P BMS Report</button>
+                                    <a href="#bms-studio" class="link-plain">Run in Virtual Lab</a>
+                                </div>
                             </div>
                         </div>
 

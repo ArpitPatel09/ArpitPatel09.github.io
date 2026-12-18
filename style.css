@@ -1138,7 +1138,7 @@ svg use { pointer-events: none; }
 @keyframes marquee { to { transform: translate3d(-50%, 0, 0); } }
 
 /* ---------- Skills ---------- */
-.skills__grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(14px, 1.8vw, 24px); }
+.skills__grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: clamp(14px, 1.8vw, 24px); }
 .skills__grid > div { height: 100%; }
 .skill {
     height: 100%;
@@ -1211,6 +1211,13 @@ svg use { pointer-events: none; }
 .project__num { font-family: var(--font-display); font-size: 13px; color: var(--text-3); letter-spacing: 0.1em; }
 .project h3 { font-family: var(--font-display); font-size: clamp(1.7rem, 2.8vw, 2.6rem); font-weight: 500; line-height: 1.06; letter-spacing: -0.035em; }
 .project p { color: var(--text-2); font-size: 15px; line-height: 1.65; }
+.project__list { display: grid; gap: 5px; margin: 0; padding: 0; list-style: none; }
+.project__list li { position: relative; padding-left: 13px; color: var(--text-2); font-size: 13px; line-height: 1.38; }
+.project__list li::before { content: ""; position: absolute; left: 0; top: 6px; width: 5px; height: 5px; border-radius: 50%; background: var(--sun); }
+.project__list b { color: var(--text); font-weight: 600; }
+.project--compact .project__body { gap: 12px; padding: clamp(16px, 2vw, 26px) clamp(14px, 2.2vw, 28px); }
+.project--compact h3 { font-size: clamp(1.45rem, 2.2vw, 2.05rem); }
+.project--compact .metrics { padding-top: 12px; gap: 12px; }
 .metrics { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; padding-top: 18px; border-top: 1px solid var(--line); }
 .metric b { display: block; font-family: var(--font-display); font-size: clamp(1.3rem, 2.1vw, 1.9rem); font-weight: 500; letter-spacing: -0.03em; line-height: 1.1; font-variant-numeric: tabular-nums; white-space: nowrap; }
 .metric > span { display: block; margin-top: 6px; font-size: 12px; line-height: 1.4; color: var(--text-3); }
@@ -1768,7 +1775,6 @@ svg use { pointer-events: none; }
     .about__grid { grid-template-columns: 1fr; }
     .about__visuals { max-width: 520px; }
     .skills__grid { grid-template-columns: 1fr 1fr; }
-    .skills__grid > div:last-child { grid-column: 1 / -1; }
 
     .project { position: relative; top: 0; }
     .project__inner { grid-template-columns: 1fr; transform: none; min-height: 0; }
